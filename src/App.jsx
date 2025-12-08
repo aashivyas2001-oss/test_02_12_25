@@ -613,6 +613,9 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
+  /* View Mode State */
+  const [viewMode, setViewMode] = useState('list');
+
   /* Modal State*/
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null); // If null, we are adding. If set, we are editing.
@@ -634,6 +637,7 @@ export default function App() {
     if (window.confirm("Delete this product?")) {
       setProducts(products.filter(item => item.id !== id));
     }
+    setCurrentPage(1)
   };
 
   /*Function to open add /Update the product*/
@@ -659,7 +663,8 @@ export default function App() {
       setProducts(products.map(item => item.id === editingItem.id ? { ...formData, id: editingItem.id } : item));
     } else {
       const newProduct = { ...formData, id: Date.now() };
-      setProducts([newProduct, ...products]);
+      setProducts([...products, newProduct]);
+      setCurrentPage(1)
     }
     closeModal();
   };
@@ -688,6 +693,8 @@ export default function App() {
           onPageChange={handlePageChange}
           onEdit={openModal}
           onDelete={handleDelete}
+          viewMode={viewMode}
+          setViewMode={setViewMode}
         />
 
         <ProductModal

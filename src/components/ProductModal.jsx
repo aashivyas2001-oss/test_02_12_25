@@ -8,7 +8,7 @@ const ProductModal = (props) => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
             <div className="bg-white p-6 rounded-lg w-full max-w-md">
                 <div className="flex justify-between mb-4">
-                    <h2 className="text-xl font-bold">{props.editingItem ? 'Edit Product' : 'Add Product'}</h2>
+                    <h2 className="text-xl font-bold">{props.editingItem ? 'Update Product' : 'Add Product'}</h2>
                     <button onClick={props.onClose}><X /></button>
                 </div>
 
