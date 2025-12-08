@@ -634,7 +634,7 @@ export default function App() {
 
   /*Function to delete the product*/
   const handleDelete = (id) => {
-    if (window.confirm("Delete this product?")) {
+    if (window.confirm("Delete this product!")) {
       setProducts(products.filter(item => item.id !== id));
     }
     setCurrentPage(1)
